@@ -1,0 +1,39 @@
+<div class="dialog-wrapper" mat-dialog-content>
+
+  <!-- Warning Icon -->
+  <div class="icon-wrapper">
+    <span class="material-icons warn-icon">warning_amber</span>
+  </div>
+
+  <!-- Title -->
+  <h2 mat-dialog-title class="dialog-title">Delete Note</h2>
+
+  <!-- Body -->
+  <p class="dialog-body">
+    Are you sure you want to delete
+    <strong>"{{ data.title }}"</strong>?
+    <br>
+    <span class="dialog-sub">This action cannot be undone.</span>
+  </p>
+
+</div>
+
+<!-- Actions -->
+<mat-dialog-actions align="end" class="dialog-actions">
+  <button
+    mat-stroked-button
+    id="cancel-delete-btn"
+    (click)="onCancel()"
+    class="cancel-btn">
+    Cancel
+  </button>
+  <button
+    mat-flat-button
+    id="confirm-delete-btn"
+    color="warn"
+    (click)="onConfirm()"
+    class="confirm-btn">
+    <span class="material-icons btn-icon">delete</span>
+    Delete
+  </button>
+</mat-dialog-actions>

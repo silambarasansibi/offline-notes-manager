@@ -1,0 +1,81 @@
+<div class="sidebar">
+
+  <!-- Header -->
+  <div class="sidebar-header">
+    <span class="sidebar-title">
+      <span class="material-icons">notes</span>
+      Notes
+    </span>
+    <span class="note-count">{{ notesService.filteredNotes().length }}</span>
+  </div>
+
+  <!-- Notes List -->
+  @if (notesService.filteredNotes().length > 0) {
+    <div
+      class="notes-list"
+      role="list"
+      [@listAnimation]="notesService.filteredNotes().length">
+
+      @for (note of notesService.filteredNotes(); track trackById($index, note)) {
+        <div
+          class="note-item"
+          role="listitem"
+          [class.selected]="isSelected(note)"
+          (click)="selectNote(note)"
+          (keydown.enter)="selectNote(note)"
+          tabindex="0"
+          [attr.aria-selected]="isSelected(note)"
+          [attr.aria-label]="'Note: ' + note.title">
+
+          <!-- Note info -->
+          <div class="note-item-content">
+            <div class="note-title truncate">
+              {{ note.title || 'Untitled Note' }}
+            </div>
+            <div class="note-preview truncate">
+              {{ getPreview(note.content) }}
+            </div>
+
+            <!-- Tags row -->
+            @if (note.tags.length > 0) {
+              <div class="tags-row">
+                @for (tag of note.tags.slice(0, 3); track tag) {
+                  <span class="tag-chip">{{ tag }}</span>
+                }
+                @if (note.tags.length > 3) {
+                  <span class="tag-chip more">+{{ note.tags.length - 3 }}</span>
+                }
+              </div>
+            }
+          </div>
+
+          <!-- Metadata -->
+          <div class="note-meta">
+            <span class="material-icons meta-icon">schedule</span>
+            <span class="meta-time">{{ formatDate(note.updatedAt) }}</span>
+          </div>
+
+        </div>
+      }
+
+    </div>
+  }
+
+  <!-- Empty State -->
+  @if (notesService.filteredNotes().length === 0 && !notesService.isLoading()) {
+    <div class="empty-state">
+      @if (notesService.searchQuery()) {
+        <!-- No search results -->
+        <span class="material-icons empty-icon">search_off</span>
+        <p class="empty-title">No results found</p>
+        <p class="empty-sub">Try a different search term</p>
+      } @else {
+        <!-- No notes at all -->
+        <span class="material-icons empty-icon">edit_note</span>
+        <p class="empty-title">Create your first note</p>
+        <p class="empty-sub">Click "+ New Note" to get started</p>
+      }
+    </div>
+  }
+
+</div>

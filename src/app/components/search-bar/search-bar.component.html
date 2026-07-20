@@ -1,0 +1,17 @@
+<div class="search-container">
+  <span class="material-icons search-icon">search</span>
+  <input
+    id="search-input"
+    type="search"
+    autocomplete="off"
+    [value]="inputValue()"
+    (input)="onInput($any($event.target).value)"
+    placeholder="Search notes…"
+    aria-label="Search notes by title, content or tag"
+  />
+  @if (inputValue()) {
+    <button class="clear-btn" aria-label="Clear search" (click)="onClear()">
+      <span class="material-icons">close</span>
+    </button>
+  }
+</div>

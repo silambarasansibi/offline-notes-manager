@@ -1,0 +1,179 @@
+<!-- ── No note selected ── -->
+@if (!notesService.selectedNote()) {
+  <div class="no-note-placeholder">
+    <div class="placeholder-inner">
+      <span class="material-icons placeholder-icon">edit_note</span>
+      <h2 class="placeholder-title">
+        @if (notesService.notes().length === 0) {
+          Create your first note
+        } @else {
+          Select a note to edit
+        }
+      </h2>
+      <p class="placeholder-sub">
+        @if (notesService.notes().length === 0) {
+          Click "+ New Note" in the toolbar to get started.
+        } @else {
+          Choose a note from the sidebar on the left.
+        }
+      </p>
+      @if (notesService.notes().length === 0) {
+        <button mat-flat-button color="primary" class="create-btn"
+          (click)="notesService.createNote()">
+          <span class="material-icons">add</span>
+          Create First Note
+        </button>
+      }
+    </div>
+  </div>
+}
+
+<!-- ── Editor ── -->
+@if (notesService.selectedNote(); as note) {
+  <div class="editor-wrapper" role="main">
+
+    <!-- Editor Header -->
+    <div class="editor-header">
+      <div class="header-left">
+        <div class="note-dates">
+          <span class="date-label">
+            <span class="material-icons">create</span>
+            Created {{ note.createdAt | date:'MMM d, y h:mm a' }}
+          </span>
+          <span class="date-separator">·</span>
+          <span class="date-label">
+            <span class="material-icons">update</span>
+            Modified {{ note.updatedAt | date:'MMM d, y h:mm a' }}
+          </span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+
+        <!-- Save Button -->
+        <button
+          mat-flat-button
+          id="save-note-btn"
+          class="save-btn"
+          color="primary"
+          matTooltip="Save note and return home (Ctrl+S)"
+          (click)="onManualSave()"
+          [disabled]="!notesService.selectedNote() || titleTooLong">
+          <span class="material-icons btn-icon">save</span>
+          Save
+        </button>
+
+        <!-- Cancel Button -->
+        <button
+          mat-stroked-button
+          id="cancel-note-btn"
+          class="cancel-btn"
+          matTooltip="Discard changes and return home"
+          (click)="onCancel()">
+          <span class="material-icons btn-icon">cancel</span>
+          Cancel
+        </button>
+
+        <!-- Delete Button -->
+        <button
+          mat-icon-button
+          id="delete-note-btn"
+          class="delete-btn"
+          matTooltip="Delete this note"
+          color="warn"
+          (click)="onDeleteClick()"
+          aria-label="Delete note">
+          <span class="material-icons">delete_outline</span>
+        </button>
+
+        <!-- Close Button -->
+        <button
+          mat-icon-button
+          class="close-btn"
+          matTooltip="Close note"
+          (click)="onCancel()"
+          aria-label="Close note editor">
+          <span class="material-icons">close</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Title Field -->
+    <div class="title-section">
+      <mat-form-field appearance="fill" class="title-field" subscriptSizing="dynamic">
+        <mat-label>Note Title</mat-label>
+        <input
+          matInput
+          id="note-title"
+          type="text"
+          maxlength="105"
+          [value]="editTitle()"
+          (input)="onTitleChange($any($event.target).value)"
+          placeholder="Enter a title…"
+          aria-label="Note title"
+          required
+        />
+        @if (titleTooLong) {
+          <mat-hint align="end" class="char-error">
+            {{ editTitle().length }}/100 — too long!
+          </mat-hint>
+        } @else {
+          <mat-hint align="end">{{ editTitle().length }}/100</mat-hint>
+        }
+        @if (!titleValid && editTitle().length > 0) {
+          <mat-error>Title is required</mat-error>
+        }
+      </mat-form-field>
+    </div>
+
+    <!-- Content Textarea -->
+    <div class="content-section">
+      <mat-form-field appearance="fill" class="content-field" subscriptSizing="dynamic">
+        <mat-label>Note Content</mat-label>
+        <textarea
+          matInput
+          id="note-content"
+          class="content-textarea"
+          rows="6"
+          [value]="editContent()"
+          (input)="onContentChange($any($event.target).value)"
+          placeholder="Start writing your note…"
+          aria-label="Note content"
+          cdkTextareaAutosize
+          cdkAutosizeMinRows="4"
+          cdkAutosizeMaxRows="15"
+        ></textarea>
+      </mat-form-field>
+    </div>
+
+    <!-- Tags Field -->
+    <div class="tags-section">
+      <mat-form-field appearance="fill" class="tags-field" subscriptSizing="dynamic">
+        <mat-label>Tags (comma separated)</mat-label>
+        <span matPrefix class="material-icons tag-prefix-icon">label</span>
+        <input
+          matInput
+          id="note-tags"
+          type="text"
+          [value]="editTags()"
+          (input)="onTagsChange($any($event.target).value)"
+          placeholder="work, ideas, personal"
+          aria-label="Tags, comma-separated"
+        />
+        <mat-hint>Separate tags with commas</mat-hint>
+      </mat-form-field>
+
+      <!-- Tag preview chips -->
+      @if (parseTags(editTags()).length > 0) {
+        <div class="tag-preview">
+          @for (tag of parseTags(editTags()); track tag) {
+            <span class="tag-chip">{{ tag }}</span>
+          }
+        </div>
+      }
+    </div>
+
+  </div>
+}
+
+

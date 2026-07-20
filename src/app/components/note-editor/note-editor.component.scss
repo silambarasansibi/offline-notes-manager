@@ -1,0 +1,361 @@
+/* ─────────────────────────────────────────
+   Note Editor — Offline Notes Manager
+   ───────────────────────────────────────── */
+
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+
+  // Give room for the floating hamburger button on mobile
+  @media (max-width: 959px) {
+    padding-top: 56px;
+  }
+}
+
+
+/* ─── No-note placeholder ─── */
+.no-note-placeholder {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 24px;
+  animation: scaleIn 0.3s ease;
+}
+
+.placeholder-inner {
+  text-align: center;
+  max-width: 320px;
+}
+
+.placeholder-icon {
+  font-size: 72px;
+  color: #5b3fa8;
+  opacity: 0.15;
+  display: block;
+  margin-bottom: 18px;
+  animation: pulse 3s ease-in-out infinite;
+}
+
+.placeholder-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #1a1625;
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+
+.placeholder-sub {
+  font-size: 0.875rem;
+  color: #8b82a8;
+  line-height: 1.55;
+  margin-bottom: 22px;
+}
+
+.create-btn {
+  border-radius: 24px !important;
+  padding: 0 24px !important;
+  height: 42px !important;
+  font-weight: 700 !important;
+  font-size: 0.9rem !important;
+  letter-spacing: 0.2px;
+  box-shadow: 0 4px 14px rgba(91, 63, 168, 0.3) !important;
+  transition: all 0.2s ease !important;
+
+  .material-icons {
+    font-size: 18px;
+    margin-right: 5px;
+    vertical-align: middle;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(91, 63, 168, 0.4) !important;
+  }
+}
+
+/* ─── Editor wrapper ─── */
+.editor-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow-y: auto;
+  padding: 0 28px 32px;
+  animation: fadeIn 0.22s ease;
+
+  @media (max-width: 768px) {
+    padding: 0 16px 24px;
+  }
+
+  @media (max-width: 480px) {
+    padding: 0 12px 20px;
+  }
+}
+
+/* ─── Editor header bar ─── */
+.editor-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 0 12px;
+  border-bottom: 1.5px solid rgba(91, 63, 168, 0.08);
+  margin-bottom: 18px;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.header-left {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ─── Date meta ─── */
+.note-dates {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+
+  @media (max-width: 600px) {
+    display: none;
+  }
+}
+
+.date-label {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.7rem;
+  color: #b0a8cc;
+  font-weight: 400;
+
+  .material-icons {
+    font-size: 12px;
+    opacity: 0.8;
+  }
+}
+
+.date-separator {
+  color: #d8d4e8;
+  font-size: 0.7rem;
+}
+
+/* ─── Header actions ─── */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* ─── Save button ─── */
+.save-btn {
+  border-radius: var(--radius-xs) !important;
+  font-size: 0.85rem !important;
+  height: 34px !important;
+  background: var(--primary) !important;
+  color: #fff !important;
+
+  .btn-icon {
+    font-size: 16px;
+    margin-right: 4px;
+    vertical-align: middle;
+  }
+}
+
+/* ─── Cancel button ─── */
+.cancel-btn {
+  border-radius: var(--radius-xs) !important;
+  font-size: 0.85rem !important;
+  height: 34px !important;
+  color: var(--text-secondary) !important;
+  border-color: var(--border) !important;
+  transition: all 0.18s ease !important;
+
+  &:hover {
+    background: var(--primary-light) !important;
+    border-color: rgba(91, 63, 168, 0.3) !important;
+  }
+
+  .btn-icon {
+    font-size: 16px;
+    margin-right: 4px;
+    vertical-align: middle;
+  }
+}
+
+/* ─── Tags edit button ─── */
+.tags-btn {
+  border-radius: var(--radius-xs) !important;
+  font-size: 0.85rem !important;
+  height: 34px !important;
+  color: var(--text-secondary) !important;
+  border-color: var(--border) !important;
+  transition: all 0.18s ease !important;
+
+  &:hover {
+    background: var(--primary-light) !important;
+  }
+
+  .btn-icon {
+    font-size: 16px;
+    margin-right: 4px;
+    vertical-align: middle;
+  }
+}
+
+/* ─── Delete button ─── */
+.delete-btn {
+  color: #ef4444 !important;
+  border-radius: var(--radius-xs) !important;
+  transition: all 0.18s ease !important;
+
+  &:hover {
+    background: rgba(239, 68, 68, 0.08) !important;
+  }
+
+  .material-icons {
+    font-size: 20px;
+  }
+}
+
+/* ─── Close button ─── */
+.close-btn {
+  color: var(--text-muted) !important;
+  border-radius: var(--radius-xs) !important;
+  transition: all 0.18s ease !important;
+
+  &:hover {
+    color: var(--text-primary) !important;
+    background: rgba(77, 71, 102, 0.08) !important;
+  }
+
+  .material-icons {
+    font-size: 20px;
+  }
+}
+
+
+/* ─── Form sections ─── */
+.title-section,
+.content-section {
+  width: 100%;
+}
+
+/* ─── Title field ─── */
+.title-field {
+  width: 100%;
+  margin-bottom: 12px;
+
+  input {
+    font-size: 1.25rem !important;
+    font-weight: 700 !important;
+    color: var(--text-primary) !important;
+    letter-spacing: -0.3px;
+  }
+
+  .char-error {
+    color: #ef4444 !important;
+  }
+}
+
+/* ─── Content textarea ─── */
+.content-field {
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+.content-textarea {
+  font-size: 0.93rem !important;
+  line-height: 1.8 !important;
+  color: var(--text-primary) !important;
+  resize: none;
+  min-height: 180px;
+  font-family: var(--font) !important;
+}
+
+/* ─── Tag preview chips ─── */
+.tag-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+  animation: fadeIn 0.2s ease;
+}
+
+.tag-chip {
+  display: inline-flex;
+  align-items: center;
+  background: var(--primary-light);
+  color: var(--primary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  transition: all 0.16s ease;
+  cursor: default;
+
+  &:hover {
+    background: rgba(91, 63, 168, 0.15);
+    transform: translateY(-1px);
+  }
+}
+
+/* ─── Tags Dialog Styles ─── */
+.tags-dialog-content {
+  padding: 16px 0 !important;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.dialog-info-text {
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  margin: 0 0 4px;
+}
+
+.tags-dialog-input-field {
+  width: 100%;
+
+  .dialog-tag-icon {
+    font-size: 18px;
+    color: var(--text-muted);
+    margin-right: 6px;
+  }
+}
+
+.dialog-tag-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.tags-dialog-actions {
+  padding: 16px 0 0 !important;
+  gap: 8px;
+}
+
+/* ─── Material form field cosmetic overrides ─── */
+.mat-mdc-form-field.mat-form-field-appearance-fill {
+  .mdc-text-field--filled {
+    background-color: rgba(91, 63, 168, 0.04) !important;
+    border-radius: 8px 8px 0 0 !important;
+
+    &:hover:not(.mdc-text-field--disabled) {
+      background-color: rgba(91, 63, 168, 0.07) !important;
+    }
+  }
+
+  // Active underline color
+  .mdc-line-ripple::after {
+    border-bottom-color: var(--primary) !important;
+  }
+}

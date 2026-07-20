@@ -1,0 +1,74 @@
+<mat-toolbar class="app-toolbar" color="primary">
+
+  <!-- Brand -->
+  <div class="brand">
+    <span class="material-icons brand-icon">edit_note</span>
+    <span class="brand-name">Offline Notes</span>
+  </div>
+
+  <!-- Search Box -->
+  <app-search-bar
+    class="search-wrapper"
+    (queryChange)="notesService.updateSearch($event)">
+  </app-search-bar>
+
+  <!-- Sort Dropdown (hidden on mobile) -->
+  <div class="sort-container">
+    <span class="sort-label">Sort:</span>
+    <mat-form-field appearance="fill" class="sort-field" subscriptSizing="dynamic">
+      <mat-select
+        id="sort-select"
+        [value]="currentSort()"
+        (selectionChange)="onSortChange($event.value)"
+        aria-label="Sort notes">
+        @for (opt of sortOptions; track opt.value) {
+          <mat-option [value]="opt.value">{{ opt.label }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <span class="spacer"></span>
+
+  <!-- Action Buttons -->
+  <div class="actions">
+
+    <!-- Dark Mode Toggle -->
+    <button
+      mat-icon-button
+      class="theme-toggle-btn"
+      matTooltip="Toggle dark mode"
+      (click)="onToggleDarkMode()"
+      aria-label="Toggle dark mode">
+      <span class="material-icons">
+        {{ notesService.isDarkMode() ? 'light_mode' : 'dark_mode' }}
+      </span>
+    </button>
+
+    <!-- Export Button -->
+    <button
+      mat-stroked-button
+      id="export-btn"
+      class="export-btn"
+      matTooltip="Download notes-backup.json"
+      (click)="onExport()"
+      aria-label="Export notes as JSON">
+      <span class="material-icons btn-icon">download</span>
+      <span class="btn-label">Export</span>
+    </button>
+
+    <!-- Add Note Button -->
+    <button
+      mat-flat-button
+      id="add-note-btn"
+      class="add-btn"
+      matTooltip="Create new note"
+      (click)="onAddNote()"
+      aria-label="Create new note">
+      <span class="material-icons btn-icon">add</span>
+      <span class="btn-label">New Note</span>
+    </button>
+
+  </div>
+
+</mat-toolbar>

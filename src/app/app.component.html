@@ -1,0 +1,50 @@
+<div class="app-shell">
+
+  <!-- Full-screen loading overlay -->
+  @if (notesService.isLoading()) {
+    <div class="loading-overlay">
+      <div class="spinner-wrap">
+        <mat-spinner diameter="44" color="primary"></mat-spinner>
+        <span class="loading-text">Loading notes…</span>
+      </div>
+    </div>
+  }
+
+  <!-- Top Toolbar -->
+  <app-toolbar></app-toolbar>
+
+  <!-- Body layout -->
+  <mat-sidenav-container class="content-container" autosize>
+
+    <!-- Sidebar: side on desktop, overlay drawer on mobile -->
+    <mat-sidenav
+      #sidenav
+      [mode]="isHandset() ? 'over' : 'side'"
+      [opened]="!isHandset()"
+      [fixedInViewport]="isHandset()"
+      fixedTopGap="64"
+      class="sidebar-drawer">
+      <app-sidebar [sidenav]="sidenav"></app-sidebar>
+    </mat-sidenav>
+
+    <!-- Main editor area -->
+    <mat-sidenav-content class="main-content">
+
+      <!-- Mobile hamburger -->
+      @if (isHandset()) {
+        <button
+          mat-icon-button
+          class="mobile-menu-btn"
+          (click)="sidenav.toggle()"
+          aria-label="Open sidebar">
+          <span class="material-icons">menu</span>
+        </button>
+      }
+
+      <app-note-editor></app-note-editor>
+
+    </mat-sidenav-content>
+
+  </mat-sidenav-container>
+
+</div>

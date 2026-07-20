@@ -1,0 +1,140 @@
+/* ============================================================
+   Global Styles — Offline Notes Manager
+   ============================================================ */
+
+/* ─── Google Fonts are loaded in index.html ─── */
+
+:root {
+  /* Brand palette */
+  --primary:           #5b3fa8;
+  --primary-mid:       #7c6bba;
+  --primary-light:     #f3eeff;
+  --accent:            #9c87d0;
+  --secondary:         #625b71;
+
+  /* Surfaces */
+  --surface:           #ffffff;
+  --surface-variant:   #f5f3fb;
+  --background:        #f5f3fb;
+  --border:            rgba(91, 63, 168, 0.12);
+
+  /* Text */
+  --text-primary:      #1a1625;
+  --text-secondary:    #4d4766;
+  --text-muted:        #8b82a8;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 3px rgba(91,63,168,0.06);
+  --shadow-sm: 0 2px 8px rgba(91,63,168,0.10);
+  --shadow-md: 0 4px 16px rgba(91,63,168,0.14);
+  --shadow-lg: 0 8px 30px rgba(91,63,168,0.18);
+
+  /* Misc */
+  --radius:      12px;
+  --radius-sm:   8px;
+  --radius-xs:   6px;
+  --transition:  all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+  --font:        'Inter', 'Roboto', sans-serif;
+}
+
+/* ─── Dark Theme Overrides ─── */
+body.dark-theme {
+  /* Surfaces */
+  --surface:           #1e1b2e;
+  --surface-variant:   #151320;
+  --background:        #151320;
+  --border:            rgba(255, 255, 255, 0.08);
+
+  /* Text */
+  --text-primary:      #f5f3fb;
+  --text-secondary:    #b0a8cc;
+  --text-muted:        #7c6bba;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 3px rgba(0,0,0,0.3);
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.4);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.5);
+  --shadow-lg: 0 8px 30px rgba(0,0,0,0.6);
+}
+
+/* ─── Reset ─── */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  font-family: var(--font);
+  background: var(--background);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-size: 16px;
+}
+
+/* ─── Custom Scrollbar ─── */
+::-webkit-scrollbar            { width: 5px; height: 5px; }
+::-webkit-scrollbar-track      { background: transparent; }
+::-webkit-scrollbar-thumb      {
+  background: rgba(91, 63, 168, 0.25);
+  border-radius: 3px;
+  &:hover { background: rgba(91, 63, 168, 0.45); }
+}
+
+/* ─── Material overrides ─── */
+.mat-mdc-card {
+  border-radius: var(--radius) !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+
+.mat-mdc-dialog-container .mdc-dialog__surface {
+  border-radius: var(--radius) !important;
+}
+
+.mat-mdc-snack-bar-container {
+  border-radius: var(--radius-sm) !important;
+}
+
+/* Make mat-sidenav-container transparent */
+.mat-drawer-container {
+  background-color: transparent !important;
+}
+
+/* ─── Utility ─── */
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ─── Keyframe Animations ─── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideRight {
+  from { opacity: 0; transform: translateX(-12px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.2; }
+  50%       { opacity: 0.35; }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.94); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.fade-in      { animation: fadeIn 0.3s ease forwards; }
+.slide-right  { animation: slideRight 0.25s ease forwards; }
